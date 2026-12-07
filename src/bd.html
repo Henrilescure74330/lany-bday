@@ -124,6 +124,14 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
 
 /* ---------- CH2 : le chemin ---------- */
 .c-chemin{background:linear-gradient(180deg,#fff7ea,#f6e4c8)}
+.refuge{margin:16px 0 6px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#fff,#ffeef5);border:2px solid #f7b6cf;color:var(--encre)}
+.refuge-titre{font:700 22px var(--f-titre);margin:0 0 10px}
+.refuge-duo{display:grid;gap:12px}
+@media (min-width:640px){.refuge-duo{grid-template-columns:1fr 1fr}}
+.refuge-duo div{background:#fff;border-radius:12px;padding:10px 12px;font-style:italic;box-shadow:0 3px 10px rgba(22,19,43,.08)}
+.refuge-duo p{margin:4px 0}
+.refuge-fin{font-weight:700;margin:12px 0 0}
+
 .medaillon.affiche{overflow:visible}
 .medaillon.affiche .diapo{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);object-fit:cover;border-radius:50%;border:3px solid var(--encre);opacity:0;animation:diapo 24s infinite;animation-delay:calc(var(--i) * 4s)}
 .medaillon.affiche .diapo:first-child{opacity:1}
@@ -397,7 +405,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
 
 <button class="son" id="son" type="button" aria-label="Lancer la musique">🔇</button>
 <div aria-hidden="true" style="position:fixed;right:0;bottom:0;width:200px;height:200px;opacity:.01;pointer-events:none;z-index:-1;overflow:hidden"><div id="yt-bd"></div></div>
-<audio id="musique" loop preload="auto" src="{{MP3}}"></audio>
+<audio id="musique" loop preload="none"></audio>
 <canvas id="confettis" aria-hidden="true"></canvas>
 <div class="petales" aria-hidden="true">
   <i style="--x:5%;--t:14s;--d:0s"></i><i style="--x:18%;--t:17s;--d:-6s"></i><i style="--x:33%;--t:13s;--d:-3s"></i><i style="--x:47%;--t:19s;--d:-11s"></i>
@@ -463,7 +471,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
 <section class="chap" aria-labelledby="ch1">
   <h2 id="ch1" class="ch-titre"><span class="ch-num">Chapitre 1</span>Une étoile tombe sur Juvisy</h2>
   <div class="planche">
-    <div class="case c-naissance s3 revele">
+    <div class="case c-naissance s6 revele">
       <p class="recit haut">Le 7 décembre 1989, une petite étoile glisse du ciel de l'Essonne et atterrit à Juvisy-sur-Orge. Elle s'appelle Mélanie… mais tout le monde dira bientôt&nbsp;: <b>Lany</b>.</p>
       <svg class="lune" viewBox="0 0 160 170" aria-label="Un bébé dort dans un croissant de lune doré">
         <g class="berceau">
@@ -479,11 +487,6 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
       <div class="carte-naissance"><b>Mélanie</b>née le 7 décembre 1989 · Juvisy (91)</div>
       <div style="margin-top:12px"><div class="bulle anim">Bonjour le monde&nbsp;! Je serai la Boss. 👑</div></div>
     </div>
-    <figure class="case photo s3 revele" style="margin:0">
-      <img src="{{IMG:bebe}}" alt="Tonton Nieu, jeune, porte Lany bébé dans ses bras, dans un champ">
-      <span class="cadre-or"></span>
-      <figcaption>Le premier jour où je t'ai portée, je ne savais pas encore que tu allais porter autant de lumière dans nos vies. Tu montrais déjà le chemin du doigt… et on t'a tous suivie. 🤍</figcaption>
-    </figure>
     <figure class="case photo s6 revele" style="margin:0">
       <img src="{{IMG:bebe2}}" alt="Lany toute petite, une couette sur le haut de la tête, assise contre des coussins fleuris" loading="lazy" style="max-height:520px;object-position:50% 35%">
       <span class="cadre-or"></span>
@@ -1148,6 +1151,24 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
       </div>
       <p class="msg-home" id="msg-home" aria-live="polite">🏡 Choisis une maison…</p>
       <div class="zone-btn"><button class="btn petit rose" id="btn-home" type="button">🏡 Rentrer à la maison</button></div>
+      <div class="refuge" lang="fr">
+        <p class="refuge-titre">🤍 Le refuge l'un de l'autre</p>
+        <div class="refuge-duo">
+          <div lang="en">
+            <p>When the world gets loud and the nights get cold,</p>
+            <p>she finds his arms, and she's safe to hold.</p>
+            <p>When he comes home tired from the fight,</p>
+            <p>she is his shelter, his peace, his light.</p>
+          </div>
+          <div>
+            <p>Quand le monde fait du bruit et que les nuits sont froides,</p>
+            <p>dans ses bras à lui, elle se sent à l'abri.</p>
+            <p>Quand il rentre épuisé d'avoir tout donné,</p>
+            <p>c'est elle son refuge, sa paix, sa lumière.</p>
+          </div>
+        </div>
+        <p class="refuge-fin">Son amour, son mari, son chéri&nbsp;: avec Vattana, Lany est en sécurité. Et Vattana, le guerrier qui se dépasse chaque jour, sait où poser son armure le soir&nbsp;: dans les bras de Lany. Deux cœurs qui sont, l'un pour l'autre, la maison. 🏡</p>
+      </div>
       <div class="coeur-home" id="coeur-home" hidden>
         <p class="grand">Home, c'est toi, Lany.</p>
         <p>Partout où tu ris, partout où tu chantes, partout où tu nous serres dans tes bras&nbsp;: c'est là qu'on se sent à la maison.</p>

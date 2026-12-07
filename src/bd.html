@@ -124,6 +124,26 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
 
 /* ---------- CH2 : le chemin ---------- */
 .c-chemin{background:linear-gradient(180deg,#fff7ea,#f6e4c8)}
+.medaillon.affiche{overflow:visible}
+.medaillon.affiche .diapo{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);object-fit:cover;border-radius:50%;border:3px solid var(--encre);opacity:0;animation:diapo 24s infinite;animation-delay:calc(var(--i) * 4s)}
+.medaillon.affiche .diapo:first-child{opacity:1}
+@keyframes diapo{0%{opacity:0;transform:scale(1.04)}3%{opacity:1}16%{opacity:1}20%{opacity:0;transform:scale(1)}100%{opacity:0}}
+.phrases-couv{position:relative;height:3.2em;margin:10px auto 4px;max-width:420px}
+.phrases-couv p{position:absolute;inset:0;margin:0;display:grid;place-items:center;font:italic 600 18px var(--f-titre);color:#f7e3a1;text-shadow:0 2px 10px rgba(0,0,0,.5);opacity:0;animation:phrase 16s infinite;animation-delay:calc(var(--i) * 4s)}
+@keyframes phrase{0%{opacity:0;transform:translateY(8px)}5%{opacity:1;transform:none}22%{opacity:1}26%{opacity:0}100%{opacity:0}}
+.ballons-couv{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ballons-couv i{position:absolute;bottom:-60px;left:var(--x);font-style:normal;font-size:var(--s,34px);animation:monte var(--t,14s) linear infinite;animation-delay:var(--d,0s)}
+@keyframes monte{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-120vh) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.medaillon.affiche .diapo,.phrases-couv p,.ballons-couv i{animation:none}.phrases-couv p:first-child{opacity:1}}
+
+.galerie{background:linear-gradient(180deg,#fffaf0,#fdeef4);padding:14px}
+.gal-titre{font:700 22px var(--f-titre);color:var(--encre);margin:0 0 10px;text-align:center}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:761px){.gal{grid-template-columns:repeat(3,1fr)}}
+.gal figure{margin:0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(22,19,43,.15);border:2px solid #e8c26b}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.gal figcaption{font:700 12.5px var(--f-texte);color:var(--encre);padding:7px 8px;line-height:1.3}
+
 .c-home{background:linear-gradient(180deg,#fff7ea,#ffe6ef);text-align:center}
 .maisons{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}
 .maisons button{font:800 26px var(--f-texte);border:2px solid #e8c26b;border-radius:14px;background:#fff;padding:10px 6px;cursor:pointer;color:var(--encre);transition:transform .2s,box-shadow .2s}
@@ -411,6 +431,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     <g stroke="#e8c26b" stroke-width="2"><path d="M400 20 V4"/><path d="M252 110 V96"/><path d="M548 110 V96"/></g>
     <path d="M400 6 l22 6 -22 6z" fill="#e05a8a"/>
   </svg>
+  <div class="ballons-couv" aria-hidden="true"><i style="--x:6%;--t:15s">🎈</i><i style="--x:22%;--t:18s;--d:-5s;--s:28px">🎈</i><i style="--x:78%;--t:16s;--d:-9s">🎈</i><i style="--x:90%;--t:20s;--d:-2s;--s:26px">🎈</i><i style="--x:50%;--t:22s;--d:-12s;--s:24px">✨</i><i style="--x:64%;--t:17s;--d:-7s;--s:30px">🎈</i></div>
   <div class="couv-in">
     <svg class="couronne" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 70 L14 22 L38 46 L60 8 L82 46 L106 22 L112 70Z" fill="#e8c26b" stroke="#16132b" stroke-width="4" stroke-linejoin="round"/>
       <circle cx="60" cy="8" r="6" fill="#e05a8a" stroke="#16132b" stroke-width="3"/><circle cx="14" cy="22" r="5" fill="#5fc6d9" stroke="#16132b" stroke-width="3"/><circle cx="106" cy="22" r="5" fill="#5fc6d9" stroke="#16132b" stroke-width="3"/>
@@ -418,8 +439,14 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     <p class="il-etait">Partout où tu es, c'est la maison…</p>
     <h1 class="titre">Lany</h1>
     <p class="sous">B-Day · Feels like home</p>
-    <div class="medaillon"><img src="{{IMG:portrait}}" alt="Lany tout sourire dans le Shinkansen, devant le mont Fuji"><span class="age">37</span></div>
+    <div class="medaillon affiche"><img class="diapo" style="--i:0" src="{{IMG:portrait}}" alt="Lany tout sourire dans le Shinkansen, devant le mont Fuji"><img class="diapo" style="--i:1" src="{{IMG:b01}}" alt="Lany et son bubble tea devant le Fuji"><img class="diapo" style="--i:2" src="{{IMG:b05}}" alt="Lany mariée, robe en dentelle"><img class="diapo" style="--i:3" src="{{IMG:b06}}" alt="Lany qui danse en robe à paillettes"><img class="diapo" style="--i:4" src="{{IMG:b10}}" alt="Lany et Vattana tout en blanc"><img class="diapo" style="--i:5" src="{{IMG:b23}}" alt="Lany et Vattana à Hong Kong"><span class="age">37</span></div>
     <span class="date-couv">7 décembre 2026 · 37 ans</span>
+    <div class="phrases-couv" aria-live="off">
+      <p style="--i:0">37 ans de lumière, de rires et de rêves.</p>
+      <p style="--i:1">Tu es la preuve que les contes de fées existent.</p>
+      <p style="--i:2">Partout où tu passes, tu laisses un peu de soleil.</p>
+      <p style="--i:3">Aujourd'hui, c'est le monde entier qui te dit merci.</p>
+    </div>
     <div class="voeux-multi">
       <span>Joyeux anniversaire&nbsp;!</span>
       <span class="jp" lang="ja">お誕生日おめでとう</span>
@@ -455,12 +482,12 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     <figure class="case photo s3 revele" style="margin:0">
       <img src="{{IMG:bebe}}" alt="Tonton Nieu, jeune, porte Lany bébé dans ses bras, dans un champ">
       <span class="cadre-or"></span>
-      <figcaption>Tonton Nieu et sa petite princesse&nbsp;: déjà, elle montre le chemin du doigt. 👉</figcaption>
+      <figcaption>Le premier jour où je t'ai portée, je ne savais pas encore que tu allais porter autant de lumière dans nos vies. Tu montrais déjà le chemin du doigt… et on t'a tous suivie. 🤍</figcaption>
     </figure>
     <figure class="case photo s6 revele" style="margin:0">
       <img src="{{IMG:bebe2}}" alt="Lany toute petite, une couette sur le haut de la tête, assise contre des coussins fleuris" loading="lazy" style="max-height:520px;object-position:50% 35%">
       <span class="cadre-or"></span>
-      <figcaption>La couette en palmier, le collier de princesse, le petit sourire en coin&nbsp;: la BabyBoss est déjà prête à donner ses ordres. 👶👑</figcaption>
+      <figcaption>Ce petit sourire en coin, on l'a vu grandir, mais il n'a jamais changé. Il dit toujours la même chose&nbsp;: «&nbsp;Ne t'inquiète pas, je suis là.&nbsp;» 👶</figcaption>
     </figure>
     <div class="case c-serpent s6 revele">
       <div class="serpent">
@@ -499,7 +526,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     <figure class="case photo s2 revele" style="margin:0">
       <img src="{{IMG:qipao}}" alt="Lany enfant, en robe chinoise bleue brodée d'or, devant un paravent laqué">
       <span class="cadre-or"></span>
-      <figcaption>Robe de soie bleue et or&nbsp;: la princesse de l'Orient, version mini.</figcaption>
+      <figcaption>Si petite, et déjà si digne. Dans ce regard, il y a toute la force de nos racines, et toute la femme que tu allais devenir. 🌸</figcaption>
     </figure>
     <div class="case c-ecole s6 revele">
       <div class="botte">
@@ -531,12 +558,12 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     <figure class="case photo s3 revele" style="margin:0">
       <img src="{{IMG:telephone}}" alt="Lany ado en t-shirt noir, assise en tailleur sur son lit, au téléphone, devant une étagère de CD" loading="lazy" style="max-height:520px">
       <span class="cadre-or"></span>
-      <figcaption>Pendue au téléphone, les CD rangés derrière&nbsp;: «&nbsp;Encore cinq minutes, Maman&nbsp;!&nbsp;» 📞💿</figcaption>
+      <figcaption>Ces années où le monde entier tenait dans un téléphone et une pile de CD. Tu rêvais grand, et tu avais raison. 📞</figcaption>
     </figure>
     <figure class="case photo s3 revele" style="margin:0">
       <img src="{{IMG:tunique}}" alt="Lany ado, souriante, en tunique blanche et rose à fleurs" loading="lazy" style="max-height:520px;object-position:50% 20%">
       <span class="cadre-or"></span>
-      <figcaption>Tunique à fleurs et sourire de star&nbsp;: la princesse grandit… et le style est déjà là. 🌸✨</figcaption>
+      <figcaption>Tu grandissais si vite qu'on avait envie d'arrêter le temps, rien qu'un instant, pour garder ce sourire-là. ✨</figcaption>
     </figure>
     <div class="case c-lycee s3 revele">
       <p class="recit haut">Au lycée du Parc des Loges, à Évry-Courcouronnes, la princesse croise un garçon au regard malicieux&nbsp;: <b>Vattana</b>, son <b>Petit Renard</b>. 🦊</p>
@@ -572,8 +599,16 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     <figure class="case photo s3 revele" style="margin:0">
       <img src="{{IMG:vattana}}" alt="Portrait illustré de Vattana, la main sous le menton, devant une plaque « Responsable » Fitness Park">
       <span class="cadre-or"></span>
-      <figcaption>Vattana, <b>Responsable Fitness Park</b>. 😏</figcaption>
+      <figcaption>L'homme qui veille sur toi, <b>Responsable Fitness Park</b> le jour, gardien de ton cœur toute la vie. 🦊</figcaption>
     </figure>
+    <div class="case galerie s6 revele">
+      <p class="gal-titre">📸 Les années ado</p>
+      <div class="gal">
+        <figure><img src="{{IMG:b08}}" alt="Lany ado assise sur une balançoire de corde, sous un grand ciel bleu" loading="lazy"><figcaption>La tête dans les nuages, les pieds bien ancrés&nbsp;: c'était déjà toi. Rêveuse, mais jamais perdue. ☁️</figcaption></figure>
+        <figure><img src="{{IMG:b20}}" alt="Lany ado, de profil, regard au loin" loading="lazy"><figcaption>Ce regard au loin… Tu regardais déjà vers ta vie à venir, celle que tu as construite de tes propres mains.</figcaption></figure>
+        <figure><img src="{{IMG:b09}}" alt="Lany et Vattana tout jeunes, tête contre tête" loading="lazy"><figcaption>Deux enfants qui ne savaient pas encore qu'ils venaient de trouver leur maison l'un dans l'autre. 💕</figcaption></figure>
+      </div>
+    </div>
     <div class="case c-guerrier s6 revele">
       <p style="text-align:center;margin:0"><span class="badge-resp">RESPONSABLE FITNESS PARK</span></p>
       <p class="recit">Vattana se dépasse et se surpasse tous les jours&nbsp;: un vrai guerrier. Aide-le à battre son record&nbsp;!</p>
@@ -725,8 +760,16 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     <figure class="case photo s2 revele" style="margin:0">
       <img src="{{IMG:couple}}" alt="Lany et Vattana tout en blanc, joue contre joue, souriants">
       <span class="cadre-or"></span>
-      <figcaption>Tout en blanc, joue contre joue&nbsp;: la princesse et son Petit Renard.</figcaption>
+      <figcaption>Joue contre joue, cœur contre cœur&nbsp;: il y a des amours qu'on n'a pas besoin d'expliquer. Il suffit de les regarder. 🤍</figcaption>
     </figure>
+    <div class="case galerie s6 revele">
+      <p class="gal-titre">💍 Le grand jour</p>
+      <div class="gal">
+        <figure><img src="{{IMG:b07}}" alt="Lany et Vattana en tenue de mariage devant la voiture des mariés décorée" loading="lazy"><figcaption>Le matin où ta vie a pris un nouveau nom. Nous étions tous là, les yeux brillants, à te regarder partir vers ton bonheur. 💐</figcaption></figure>
+        <figure><img src="{{IMG:b05}}" alt="Lany mariée, coiffure romantique et robe en dentelle, les yeux baissés" loading="lazy"><figcaption>La plus belle des mariées. Ce jour-là, en te voyant, j'ai revu la petite fille dans mes bras… et j'ai dû retenir mes larmes. 🤍</figcaption></figure>
+        <figure><img src="{{IMG:b10}}" alt="Lany et Vattana tout en blanc, souriants, serrés l'un contre l'autre" loading="lazy"><figcaption>Des années plus tard, toujours la même tendresse. Le vrai luxe, c'est un amour qui ne s'use pas. ✨</figcaption></figure>
+      </div>
+    </div>
     <div class="case c-jardin s6 revele">
       <p class="recit haut">Après le «&nbsp;oui&nbsp;» à la mairie, la cérémonie continue dehors, dans un jardin paradisiaque&nbsp;: des rangées de bancs, une arche de fleurs, et tous les gens qu'ils aiment réunis sous le ciel.</p>
       <svg viewBox="0 0 640 260" aria-label="Un jardin fleuri avec une arche de fleurs, des rangées de bancs blancs pleins d'invités, et les mariés sous l'arche">
@@ -784,6 +827,11 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
         </div>
       </div>
     </div>
+    <figure class="case photo s6 revele" style="margin:0">
+      <img src="{{IMG:b06}}" alt="Lany danse en robe à paillettes sous des lumières violettes, entourée d'invités" loading="lazy" style="max-height:560px;object-position:50% 25%">
+      <span class="cadre-or"></span>
+      <figcaption>👑 Queen of the Dance Floor. Ce soir-là, tu ne dansais pas seulement&nbsp;: tu rayonnais. Et toute la salle a vu ce qu'on savait déjà, que tu illumines tout ce que tu touches.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -874,18 +922,30 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     <figure class="case photo s2 revele" style="margin:0">
       <img src="{{IMG:shinkansen}}" alt="Lany dans le Shinkansen, baguettes à la main devant un bento, avec le mont Fuji par la fenêtre" loading="lazy">
       <span class="cadre-or"></span>
-      <figcaption>Bento, baguettes et Fuji en vitrine&nbsp;: le luxe à 300&nbsp;km/h. 🍱</figcaption>
+      <figcaption>Ce sourire-là, devant le Fuji, c'est le sourire d'une femme qui vit enfin ses rêves. Rien ne me rend plus fier. 🗻</figcaption>
     </figure>
     <figure class="case photo s2 revele" style="margin:0">
       <img src="{{IMG:fuji}}" alt="Lany en yukata bleu sur une terrasse, le mont Fuji enneigé derrière elle" loading="lazy">
       <span class="cadre-or"></span>
-      <figcaption>En yukata face au Fuji&nbsp;: une vraie princesse japonaise. 🗻</figcaption>
+      <figcaption>Face à la montagne sacrée, petite silhouette, immense cœur. Le Japon t'attendait, et toi, tu étais chez toi. 🌸</figcaption>
     </figure>
     <figure class="case photo s2 revele" style="margin:0">
       <img src="{{IMG:onsen}}" alt="Lany et Vattana en yukata rayés devant une cascade dans un jardin japonais" loading="lazy">
       <span class="cadre-or"></span>
-      <figcaption>Onsen, cascade et yukata&nbsp;: la princesse et son Petit Renard en mode zen. ♨️</figcaption>
+      <figcaption>Le temps s'arrête, l'eau coule, vos mains se cherchent. Il y a des moments de paix qu'on garde toute une vie. ♨️</figcaption>
     </figure>
+    <div class="case galerie s6 revele">
+      <p class="gal-titre">🗻 Ryokan, onsen et Fuji</p>
+      <div class="gal">
+        <figure><img src="{{IMG:b01}}" alt="Lany fait la moue avec une boisson glacée, le mont Fuji derrière elle" loading="lazy"><figcaption>Les cheveux au vent, une boisson glacée, le Fuji derrière toi&nbsp;: le bonheur, parfois, c'est juste ça. 🧋</figcaption></figure>
+        <figure><img src="{{IMG:b00}}" alt="Selfie de Lany et Vattana devant un temple japonais" loading="lazy"><figcaption>Deux visages, un même chemin. Devant ce temple, on dirait une prière silencieuse&nbsp;: rester ensemble, toujours. ⛩️</figcaption></figure>
+        <figure><img src="{{IMG:b16}}" alt="Lany dans un bain d'onsen privé, le mont Fuji au loin par la fenêtre" loading="lazy"><figcaption>Le Fuji au loin, le silence de l'eau chaude… Tu as mérité chaque seconde de cette douceur. ♨️</figcaption></figure>
+        <figure><img src="{{IMG:b13}}" alt="Lany en yukata devant un grand repas japonais traditionnel" loading="lazy"><figcaption>Chaque petit plat est un cadeau, chaque bouchée un souvenir. Tu savoures la vie comme personne. 🍱</figcaption></figure>
+        <figure><img src="{{IMG:b15}}" alt="Lany et Vattana en yukata à table dans un salon privé" loading="lazy"><figcaption>Un dîner en tête-à-tête au bout du monde. Les plus belles conversations sont souvent les plus simples. 🥢</figcaption></figure>
+        <figure><img src="{{IMG:b14}}" alt="Selfie miroir de Lany et Vattana en yukata dans leur chambre" loading="lazy"><figcaption>Deux sourires dans un miroir&nbsp;: un instant ordinaire, devenu un trésor pour toujours. 🤳</figcaption></figure>
+        <figure><img src="{{IMG:b17}}" alt="Vattana et Lany en yukata dans une allée en bois du ryokan, Lany lui fait un bisou" loading="lazy"><figcaption>Un bisou volé au milieu des allées de bois. Certains baisers valent toutes les déclarations du monde. 😘</figcaption></figure>
+      </div>
+    </div>
     <div class="case c-mbs s6 revele">
       <svg viewBox="0 0 760 340" aria-label="Le Marina Bay Sands de Singapour au coucher du soleil : trois tours surmontées d'un toit en forme de bateau, avec la piscine à débordement tout en haut où nagent Lany et Vattana">
         <defs><linearGradient id="mbs-ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2c72"/><stop offset=".55" stop-color="#e86a8e"/><stop offset="1" stop-color="#ffc98a"/></linearGradient>
@@ -912,6 +972,14 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
       <p class="jp-titre">Singapour · Marina Bay Sands 🏨</p>
       <p class="recit">Une nuit au Marina Bay Sands&nbsp;! Lany et Vattana ont plongé dans la piscine du «&nbsp;bateau&nbsp;», posée tout en haut des trois tours, à 57 étages au-dessus de la ville. La princesse nage au bord du ciel, le Petit Renard fait des ronds dans l'eau… Bref, un petit entraînement pour la future piscine de Montévrain. 😉🏊‍♀️</p>
     </div>
+    <div class="case galerie s6 revele">
+      <p class="gal-titre">🌏 Ailleurs dans le monde</p>
+      <div class="gal">
+        <figure><img src="{{IMG:b23}}" alt="Lany et Vattana sur le front de mer de Hong Kong, les gratte-ciel derrière" loading="lazy"><figcaption>Les gratte-ciel de Hong Kong sont immenses, mais à côté de votre amour, ils paraissent tout petits. 🏙️</figcaption></figure>
+        <figure><img src="{{IMG:b11}}" alt="Selfie de Vattana et Lany dans une eau turquoise, lunettes de soleil" loading="lazy"><figcaption>L'eau turquoise, le soleil, et cette joie simple d'être ensemble. Que ta vie ressemble toujours à cet été-là. 🏝️</figcaption></figure>
+        <figure><img src="{{IMG:b22}}" alt="Selfie de Lany et Vattana le soir, sous des lumières colorées" loading="lazy"><figcaption>La nuit, la ville, et vos sourires qui éclairent plus fort que toutes les lumières autour. 🌃</figcaption></figure>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -922,13 +990,21 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     <figure class="case photo s3 revele" style="margin:0">
       <img src="{{IMG:montagne}}" alt="La famille réunie sur une terrasse au-dessus de la Mer de Glace, sous un grand soleil" loading="lazy">
       <span class="cadre-or"></span>
-      <figcaption>La Mer de Glace, toute la famille réunie… et le soleil qui fait coucou. ☀️🏔️</figcaption>
+      <figcaption>Toute la famille réunie, là-haut. Les sommets sont beaux, mais ce qui nous fait vraiment du bien, c'est d'être ensemble. 🏔️</figcaption>
     </figure>
     <figure class="case photo s3 revele" style="margin:0">
       <img src="{{IMG:ski}}" alt="La famille fait des grimaces et des signes de victoire sur une piste enneigée au coucher du soleil" loading="lazy">
       <span class="cadre-or"></span>
-      <figcaption>Ski, luge et fous rires&nbsp;: la princesse aussi sait faire des grimaces. ✌️</figcaption>
+      <figcaption>Les fous rires dans la neige, les grimaces, les joues froides… Ce sont ces souvenirs-là qui nous réchauffent pour toujours. ✌️</figcaption>
     </figure>
+    <div class="case galerie s6 revele">
+      <p class="gal-titre">🏔️ En haut des montagnes</p>
+      <div class="gal">
+        <figure><img src="{{IMG:b03}}" alt="Vattana regarde aux jumelles, en randonnée" loading="lazy"><figcaption>Le Petit Renard scrute l'horizon, comme il veille sur toi&nbsp;: toujours un pas devant, pour que la route soit belle. 🔭</figcaption></figure>
+        <figure><img src="{{IMG:b04}}" alt="Vattana fait une pause goûter assis sur un rocher en montagne" loading="lazy"><figcaption>Une pause au sommet, le souffle court et le cœur plein. Les plus beaux chemins se font à deux. ⛰️</figcaption></figure>
+        <figure><img src="{{IMG:b02}}" alt="Lany et Vattana s'embrassent au coucher du soleil au-dessus d'un lac" loading="lazy"><figcaption>Le soleil se couche sur le lac, et vous, vous restez. Que chaque fin de journée vous trouve comme ça&nbsp;: ensemble. 🌅</figcaption></figure>
+      </div>
+    </div>
     <div class="case c-annecy s6 revele">
       <svg viewBox="0 0 520 200" aria-label="Le lac d'Annecy, des montagnes et un petit bateau, avec une maison où Tonton Nieu attend">
         <path d="M0 120 L80 40 L150 100 L230 30 L320 110 L400 50 L520 120Z" fill="#7a92b8" stroke="#16132b" stroke-width="3" stroke-linejoin="round"/>
@@ -1025,7 +1101,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
     <figure class="case photo s6 revele" style="margin:0">
       <img src="{{IMG:etretat}}" alt="Lany ado devant les falaises d'Étretat et l'arche de la Manneporte, la mer en contrebas" loading="lazy" style="max-height:520px;object-position:50% 30%">
       <span class="cadre-or"></span>
-      <figcaption>Étretat, Normandie&nbsp;: les falaises, la mer… et la reine du karaoké qui chante même pour les mouettes. 🌊🎤</figcaption>
+      <figcaption>Face à la mer, les cheveux au vent, tu avais l'avenir entier devant toi. Aujourd'hui, regarde le chemin parcouru&nbsp;: tu peux être si fière. 🌊</figcaption>
     </figure>
   </div>
 </section>
@@ -1094,6 +1170,9 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
           <p>Joyeux anniversaire, ma BabyBoss&nbsp;!</p>
           <p>Je me souviens encore de toi toute petite, dans mes bras, en train de pointer le monde du doigt. Tu savais déjà où tu voulais aller. Et regarde-toi aujourd'hui&nbsp;: de Juvisy à Nancy, de Grigny à Ris-Orangis, de Serris à Montévrain, du luxe jusqu'au royaume enchanté où tu es Manager, tu as fait de ta vie un vrai conte de fées. Intelligente, élégante, déterminée&nbsp;: une vraie princesse, et une vraie Boss en même temps.</p>
           <p>Tu as trouvé ton Petit Renard, Vattana, ton guerrier qui se dépasse chaque jour, et qui t'a demandée en mariage au milieu des mille montgolfières de Turquie. Et quel mariage&nbsp;: la mairie de Serris, le jardin de rêve, le château, et votre entrée en dansant… avant que tu deviennes la Queen of the Dance Floor&nbsp;! Et continue de chanter, ma reine du karaoké&nbsp;: ta voix met de la joie partout où tu passes. Avec lui, tu as parcouru le monde, du Japon à la Thaïlande, de la Grèce au Laos, du Vietnam à la Turquie et ses montgolfières… sans jamais oublier ton Tonton Nieu à Annecy.</p>
+          <p>Il y a des jours où je me demande comment le temps a pu filer si vite. Hier encore, tu tenais tout entière dans mes bras&nbsp;; aujourd'hui, c'est toi qui portes les autres&nbsp;: ta famille, ton équipe, ton Petit Renard… et parfois même ton vieux Tonton. Tu ne le sais peut-être pas, mais chaque fois que tu ris, quelque chose s'allume dans le cœur de ceux qui t'aiment.</p>
+          <p>Si la vie t'a parfois demandé d'être forte, sache que tu n'as jamais été seule. Derrière chacun de tes pas, il y a eu des mains tendues, des prières silencieuses et un amour qui ne demande rien en retour. Cet amour-là est à toi pour toujours, où que tu sois, quel que soit l'âge que tu auras.</p>
+          <p>Merci d'être exactement la personne que tu es. Merci pour ta lumière, ta force et ton cœur immense. Le plus beau cadeau, ce n'est pas tout ce que je te souhaite&nbsp;: c'est toi, dans nos vies.</p>
           <p>Pour tes 37 ans, je te souhaite le meilleur&nbsp;: que tes rêves les plus fous se réalisent et se concrétisent.</p>
           <div class="vœux">
             <span>💖 Une très belle santé</span><span>💞 Beaucoup d'amour avec ton chéri</span><span>👨‍👩‍👧‍👦 Du bonheur en famille</span><span>👯 Tes amis, ta famille de cœur</span>
@@ -1237,7 +1316,7 @@ main{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:30px max
   document.querySelectorAll('.conte').forEach(function(c){ c.addEventListener('click',function(){ c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true'); }); });
 
   // Passeport
-  var PAYS=[['🇯🇵','Japon','#c7283d',1],['🇹🇭','Thaïlande','#2a4bb0'],['🇬🇷','Grèce','#1e6fd9'],['🇱🇦','Laos','#c7283d'],['🇻🇳','Vietnam','#c7283d'],['🇲🇾','Malaisie','#2a4bb0'],['🇸🇬','Singapour 🏨🏊‍♀️','#c7283d'],['🇰🇷','Corée du Sud','#2a4bb0'],
+  var PAYS=[['🇯🇵','Japon','#c7283d',1],['🇹🇭','Thaïlande','#2a4bb0'],['🇬🇷','Grèce','#1e6fd9'],['🇱🇦','Laos','#c7283d'],['🇻🇳','Vietnam','#c7283d'],['🇲🇾','Malaisie','#2a4bb0'],['🇸🇬','Singapour 🏨🏊‍♀️','#c7283d'],['🇭🇰','Hong Kong','#c7283d'],['🇰🇷','Corée du Sud','#2a4bb0'],
             ['🇪🇸','Espagne','#c7283d'],['🏝️','Baléares','#1a9aa0'],['💃','Andalousie','#e05a8a'],['🇲🇦','Marrakech','#b5402a'],['🇨🇿','Tchéquie','#2a4bb0'],['🇹🇷','Turquie 🎈💍','#c7283d'],['🏔️','Annecy (Tonton Nieu)','#a8325e'],['🌍','Et tant d\'autres…','#b48a2c']];
   var tp=document.getElementById('tampons'), cpt=document.getElementById('compteur'), nt=0; cpt.textContent='0 tampon sur '+PAYS.length;
   PAYS.forEach(function(p){ var b=document.createElement('button'); b.type='button'; b.className='tampon'+(p[3]?' coeur':''); b.style.setProperty('--c',p[2]);
